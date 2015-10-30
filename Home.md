@@ -1,4 +1,4 @@
-Welcome to the NFileCache! It is a fork of adamcarter's [.NET File Cache](http://fc.codeplex.com) with a handful of extra features.
+Welcome to the nFileCache! It is a fork of adamcarter's [.NET File Cache](http://fc.codeplex.com) with a handful of extra features.
 
 ##Getting Started: Basic usage
 
@@ -9,7 +9,7 @@ cache["foo"] = "bar";
 Console.WriteLine("Reading foo from cache: {0}", cache["foo"]);
 ```
 
-By default NFileCache internally uses .NET binary serializer and supports all value types, streams and classes marked with Serializable attribute. Optionally you can extend or change this behavior by providing own implementation of serializer class.
+By default nFileCache internally uses .NET binary serializer and supports all value types, streams and classes marked with Serializable attribute. Optionally you can extend or change this behavior by providing own implementation of serializer class.
 
 ##Features
 
@@ -20,7 +20,7 @@ By default NFileCache internally uses .NET binary serializer and supports all va
 
 ##API
 
-NFileCache implements [System.Runtime.Caching.ObjectCache](http://msdn.microsoft.com/en-us/library/system.runtime.caching.objectcache.aspx). Additionally, exposes the following methods and properties:
+nFileCache implements [System.Runtime.Caching.ObjectCache](http://msdn.microsoft.com/en-us/library/system.runtime.caching.objectcache.aspx). Additionally, exposes the following methods and properties:
 
 ```c#
 /// <summary>
