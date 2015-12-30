@@ -49,12 +49,22 @@ public long MaxCacheSize { get; set; }
 /// with param "calculateCacheSize" set to false, then returned size maps only
 /// items added and removed from time the cache was created.
 /// </summary>
-public long CurrentCacheSize { get; private set; }
+public long CurrentCacheSize { get; }
 
 /// <summary>
 /// Event that will be called when <see cref="MaxCacheSize"/> is reached.
 /// </summary>
-public event EventHandler MaxCacheSizeReached = delegate { };
+public event EventHandler MaxCacheSizeReached;
+
+/// <summary>
+/// Event that will be called when cache size was shrinked.
+/// </summary>
+public event EventHandler<FileCacheEventArgs> CacheResized;
+
+/// <summary>
+/// Calculates the size, in bytes of the cache.
+/// </summary>
+public long GetCacheSize(string regionName = null);
 
 /// <summary>
 /// Returns a list of keys for a given region.
@@ -67,17 +77,22 @@ public string[] GetKeys(string regionName = null)
 public CacheItemPolicy GetPolicy(string key, string regionName = null)
 
 /// <summary>
-/// Calculates the size, in bytes of the cache.
-/// </summary>
-public long GetCacheSize(string regionName = null);
-
-/// <summary>
 /// Flushes the cache using DateTime.Now as the minimum date.
 /// </summary>
 public void Flush(string regionName = null);
 
 /// <summary>
-/// Flushes the cache based on last access date, filtered by optional region.
+/// Flushes the cache based on expiration date, filtered by optional region.
 /// </summary>
+/// <param name="minDate">Minimum date of cache item last access date.</param>
+/// <returns>The amount removed (in bytes).</returns>
 public void Flush(DateTime minDate, string regionName = null);
+
+/// <summary>
+/// Shrinks the cache until the cache size is less than or equal to the size specified (in bytes).
+/// This is a rather expensive operation, so use with discretion.
+/// </summary>
+/// <param name="newSize">New maximum cache size.</param>
+/// <returns>The new size of the cache.</returns>
+public long ShrinkCacheToSize(long newSize, string regionName = null)
 ```
