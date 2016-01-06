@@ -13,7 +13,7 @@ By default nFileCache internally uses .NET binary serializer and supports all va
 
 ##Features
 
-* Supports multithreaded disk access.
+* Supports multithreaded and multi-instance access.
 * Item keys independent from file system naming conventions.
 * Objects scattered across multiple physical directories.
 * Allow custom implementation of the serializer / deserializer.
@@ -50,6 +50,12 @@ public long MaxCacheSize { get; set; }
 /// items added and removed from time the cache was created.
 /// </summary>
 public long CurrentCacheSize { get; }
+
+/// <summary>
+/// Gets a reference to the default <see cref="T:System.Runtime.Caching.NFileCache" /> instance.
+/// </summary>
+/// <returns>The default instance of the cache.</returns>
+public static NFileCache Default { get; }
 
 /// <summary>
 /// Event that will be called when <see cref="MaxCacheSize"/> is reached.
