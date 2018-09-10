@@ -1,4 +1,4 @@
-Welcome to the nFileCache! It is a fork of adamcarter's [.NET File Cache](http://fc.codeplex.com) with a handful of extra features.
+Welcome to the nFileCache! It is a fork of adamcarter's [.NET File Cache](https://github.com/acarteas/FileCache) with a handful of extra features.
 
 ##Getting Started: Basic usage
 
